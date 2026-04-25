@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animated Message</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #0b0b0b; /* Dark cinematic background */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+        }
+
+        .message {
+            font-size: 5rem;
+            font-weight: bold;
+            color: white;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+            opacity: 0;
+            animation: fadeInOut 4s ease-in-out infinite;
+        }
+
+        .heart {
+            color: #ff4d4d;
+            font-size: 6rem;
+            display: block;
+            margin-top: 20px;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        /* The "Video" Animation Logic */
+        @keyframes fadeInOut {
+            0%, 100% { 
+                opacity: 0; 
+                transform: scale(0.8) translateY(20px); 
+                filter: blur(10px);
+            }
+            50% { 
+                opacity: 1; 
+                transform: scale(1) translateY(0); 
+                filter: blur(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); text-shadow: 0 0 30px #ff4d4d; }
+        }
+
+        /* Background floating particles for "production value" */
+        .bg-dots {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, #222 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -1;
+            animation: moveBg 20s linear infinite;
+        }
+
+        @keyframes moveBg {
+            from { background-position: 0 0; }
+            to { background-position: 500px 1000px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-dots"></div>
+
+    <div class="container">
+        <div class="message">
+            I Love You sunita 
+            <span class="heart">❤</span>
+        </div>
+    </div>
+
+</body>
+</html>
